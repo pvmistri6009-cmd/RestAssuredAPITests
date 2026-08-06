@@ -1,5 +1,7 @@
 package utils;
 
+import com.aventstack.extentreports.ExtentTest;
+import com.aventstack.extentreports.Status;
 import io.restassured.RestAssured;
 import io.restassured.http.ContentType;
 import io.restassured.response.Response;
@@ -21,20 +23,22 @@ public class APIUtils {
     /**
      * Generic POST method
      */
-    public static Response postRequest(String endpoint, Object body) {
+    public static Response postRequest(ExtentTest test, String endpoint, Object body) {
         Response resp = getRequestSpec()
                 .body(body)
                 .when()
                 .post(endpoint);
         System.out.println("*** POST REQUEST for url -> " + RestAssured.baseURI + endpoint);
+        test.log(Status.INFO, "*** POST REQUEST for url -> " + RestAssured.baseURI + endpoint);
         System.out.println(resp.asPrettyString());
+        test.log(Status.INFO, resp.asPrettyString());
         return resp;
     }
 
     /**
      * Generic GET method with query params
      */
-    public static Response getRequest(String endpoint, Map<String, String> queryParams) {
+    public static Response getRequest(ExtentTest test, String endpoint, Map<String, String> queryParams) {
 
         Response resp = getRequestSpec()
                 .given().queryParams(queryParams)
@@ -42,26 +46,30 @@ public class APIUtils {
                 .get(endpoint);
         System.out.println("*** GET REQUEST for url -> " + RestAssured.baseURI + endpoint);
         System.out.println(resp.asPrettyString());
+        test.log(Status.INFO,"*** GET REQUEST for url -> " + RestAssured.baseURI + endpoint);
+        test.log(Status.INFO,resp.asPrettyString());
         return resp;
     }
 
     /**
      * Generic GET method with path params
      */
-    public static Response getRequest(String endpoint, Map<String, String> pathParams, boolean hasPathParams) {
+    public static Response getRequest(ExtentTest test, String endpoint, Map<String, String> pathParams, boolean hasPathParams) {
         Response resp = getRequestSpec()
                 .given().pathParams(pathParams)
                 .when()
                 .get(endpoint);
         System.out.println("*** GET REQUEST for url -> " + RestAssured.baseURI + endpoint);
         System.out.println(resp.asPrettyString());
+        test.log(Status.INFO, "*** GET REQUEST for url -> " + RestAssured.baseURI + endpoint);
+        test.log(Status.INFO, resp.asPrettyString());
         return resp;
     }
 
     /**
      * Generic GET method with query params and path params
      */
-    public static Response getRequest(String endpoint, Map<String, String> queryParams, Map<String, String> pathParams) {
+    public static Response getRequest(ExtentTest test, String endpoint, Map<String, String> queryParams, Map<String, String> pathParams) {
         Response resp = getRequestSpec()
                 .given().queryParams(queryParams)
                 .pathParams(pathParams)
@@ -69,6 +77,8 @@ public class APIUtils {
                 .get(endpoint);
         System.out.println("*** GET REQUEST for url -> " + RestAssured.baseURI + endpoint);
         System.out.println(resp.asPrettyString());
+        test.log(Status.INFO, "*** GET REQUEST for url -> " + RestAssured.baseURI + endpoint);
+        test.log(Status.INFO, resp.asPrettyString());
         return resp;
     }
 
@@ -76,32 +86,36 @@ public class APIUtils {
     /**
      * Generic GET method
      */
-    public static Response getRequest(String endpoint) {
+    public static Response getRequest(ExtentTest test, String endpoint) {
         Response resp = getRequestSpec()
                 .when()
                 .get(endpoint);
         System.out.println("*** GET REQUEST for url -> " + RestAssured.baseURI + endpoint);
         System.out.println(resp.asPrettyString());
+        test.log(Status.INFO, "*** GET REQUEST for url -> " + RestAssured.baseURI + endpoint);
+        test.log(Status.INFO, resp.asPrettyString());
         return resp;
     }
 
     /**
      * Generic PUT method
      */
-    public static Response putRequest(String endpoint, Object body) {
+    public static Response putRequest(ExtentTest test, String endpoint, Object body) {
         Response resp = getRequestSpec()
                 .body(body)
                 .when()
                 .put(endpoint);
         System.out.println("*** PUT REQUEST for url -> " + RestAssured.baseURI + endpoint);
         System.out.println(resp.asPrettyString());
+        test.log(Status.INFO, "*** PUT REQUEST for url -> " + RestAssured.baseURI + endpoint);
+        test.log(Status.INFO, resp.asPrettyString());
         return resp;
     }
 
     /**
      * Generic PUT method with path params
      */
-    public static Response putRequest(String endpoint, Map<String, String> pathParams, Object body) {
+    public static Response putRequest(ExtentTest test, String endpoint, Map<String, String> pathParams, Object body) {
         Response resp = getRequestSpec()
                 .body(body)
                 .given().pathParams(pathParams)
@@ -109,13 +123,15 @@ public class APIUtils {
                 .put(endpoint);
         System.out.println("*** PUT REQUEST for url -> " + RestAssured.baseURI + endpoint);
         System.out.println(resp.asPrettyString());
+        test.log(Status.INFO, "*** PUT REQUEST for url -> " + RestAssured.baseURI + endpoint);
+        test.log(Status.INFO, resp.asPrettyString());
         return resp;
     }
 
     /**
      * Generic DELETE method
      */
-    public static Response deleteRequest(String endpoint, Map<String, String> pathParams) {
+    public static Response deleteRequest(ExtentTest test, String endpoint, Map<String, String> pathParams) {
         Response resp = getRequestSpec()
                 .given()
                 .pathParams(pathParams)
@@ -123,6 +139,8 @@ public class APIUtils {
                 .delete(endpoint);
         System.out.println("*** DELETE REQUEST for url -> " + RestAssured.baseURI + endpoint);
         System.out.println(resp.asPrettyString());
+        test.log(Status.INFO, "*** DELETE REQUEST for url -> " + RestAssured.baseURI + endpoint);
+        test.log(Status.INFO, resp.asPrettyString());
         return resp;
     }
 
